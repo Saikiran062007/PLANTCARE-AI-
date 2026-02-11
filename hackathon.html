@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Problem Statement and Motivation</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f0f0f0;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .header-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .impact-number {
+            font-family: 'Montserrat', sans-serif;
+            background: #15803d; /* Fallback */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #15803d; /* Fallback text color */
+            background-image: none; /* Explicitly remove gradient */
+        }
+        /* Since gradients are forbidden, use solid colors for emphasis */
+        .text-gradient-green {
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header Section -->
+<div class="px-12 pt-10 pb-6 border-b-4 border-green-600 bg-white z-20">
+<h1 class="header-font text-4xl font-bold text-gray-800 tracking-tight">
+            Problem Statement
+            <span class="font-light text-gray-400">|</span>
+<span class="text-green-700">Motivation &amp; Goals</span>
+</h1>
+</div>
+<!-- Main Content Area: Split Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Column: Text Content -->
+<div class="w-1/2 px-12 py-8 flex flex-col justify-center">
+<p class="text-gray-500 italic mb-8 border-l-4 border-green-400 pl-4 text-lg">
+                The agricultural sector faces critical inefficiencies in disease management, requiring immediate technological intervention.
+            </p>
+<div class="space-y-6">
+<!-- Point 1: Economic Impact -->
+<div class="flex items-start">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 mt-1">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="ml-5">
+<h3 class="header-font text-xl font-bold text-gray-800 mb-1">Economic Impact</h3>
+<p class="text-gray-600 leading-relaxed text-sm">
+                            Global yield losses range from <span class="font-bold text-red-600">10% to 40%</span> due to pests and diseases, representing a massive threat to food security and farmer livelihoods.
+                        </p>
+</div>
+</div>
+<!-- Point 2: Critical Need -->
+<div class="flex items-start">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mt-1">
+<i class="fas fa-bolt"></i>
+</div>
+<div class="ml-5">
+<h3 class="header-font text-xl font-bold text-gray-800 mb-1">The Critical Need</h3>
+<p class="text-gray-600 leading-relaxed text-sm">
+                            Farmers need fast, affordable, and accurate diagnosis directly on their devices. Waiting for lab results is often too slow to save a crop.
+                        </p>
+</div>
+</div>
+<!-- Point 3: Technical Goals -->
+<div class="flex items-start">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600 mt-1">
+<i class="fas fa-bullseye"></i>
+</div>
+<div class="ml-5">
+<h3 class="header-font text-xl font-bold text-gray-800 mb-1">Project Goals</h3>
+<p class="text-gray-600 leading-relaxed text-sm">
+                            Achieve <span class="font-bold text-green-700">&gt;95% accuracy</span> comparable to lab experts, ensuring robust generalization in the field with <span class="font-bold text-green-700">&lt;100 ms</span> inference time on mobile.
+                        </p>
+</div>
+</div>
+<!-- Point 4: Key Constraints -->
+<div class="flex items-start">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 mt-1">
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<div class="ml-5">
+<h3 class="header-font text-xl font-bold text-gray-800 mb-1">Constraints</h3>
+<p class="text-gray-600 leading-relaxed text-sm">
+                            Limited labeled field data availability, necessity for operation on low-power devices, and frequent connectivity gaps in rural regions.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Representation -->
+<div class="w-1/2 bg-gray-50 p-10 flex flex-col justify-center relative overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 opacity-5 text-red-800 transform rotate-12 translate-x-10 -translate-y-10">
+<i class="fas fa-wheat-awn text-9xl" style="font-size: 400px;"></i>
+</div>
+<!-- Center Visual Composition -->
+<div class="relative z-10 grid grid-cols-2 gap-6">
+<!-- Main Stat Card -->
+<div class="col-span-2 bg-white rounded-xl shadow-lg p-6 border-l-8 border-red-500 stat-card">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-gray-500 text-sm font-semibold uppercase tracking-wider">Global Yield Loss</p>
+<h2 class="text-5xl font-extrabold text-red-600 mt-1">40%</h2>
+</div>
+<div class="h-12 w-12 bg-red-50 rounded-full flex items-center justify-center">
+<i class="fas fa-arrow-down text-red-500 text-xl"></i>
+</div>
+</div>
+<p class="text-gray-600 text-sm mt-2">Up to 40% of crops are lost annually to pests and diseases worldwide.</p>
+</div>
+<!-- Latency Goal Card -->
+<div class="bg-white rounded-xl shadow-md p-5 border-t-4 border-blue-500 stat-card">
+<div class="flex flex-col items-center text-center">
+<div class="h-10 w-10 bg-blue-50 rounded-full flex items-center justify-center mb-3">
+<i class="fas fa-stopwatch text-blue-500"></i>
+</div>
+<h3 class="text-3xl font-bold text-gray-800">&lt;100<span class="text-base font-normal text-gray-500 ml-1">ms</span></h3>
+<p class="text-xs text-gray-500 mt-1 font-semibold uppercase">Inference Target</p>
+<p class="text-xs text-gray-400 mt-2">Real-time mobile detection</p>
+</div>
+</div>
+<!-- Accuracy Goal Card -->
+<div class="bg-white rounded-xl shadow-md p-5 border-t-4 border-green-500 stat-card">
+<div class="flex flex-col items-center text-center">
+<div class="h-10 w-10 bg-green-50 rounded-full flex items-center justify-center mb-3">
+<i class="fas fa-check-double text-green-500"></i>
+</div>
+<h3 class="text-3xl font-bold text-gray-800">&gt;95<span class="text-base font-normal text-gray-500 ml-1">%</span></h3>
+<p class="text-xs text-gray-500 mt-1 font-semibold uppercase">Accuracy Goal</p>
+<p class="text-xs text-gray-400 mt-2">Expert-level diagnosis</p>
+</div>
+</div>
+<!-- Connectivity Constraint Card -->
+<div class="col-span-2 bg-white rounded-xl shadow-md p-4 flex items-center border border-gray-100 stat-card">
+<div class="h-12 w-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+<i class="fas fa-wifi text-gray-400 text-xl"></i>
+</div>
+<div>
+<h4 class="text-gray-800 font-bold text-sm">Offline First Architecture</h4>
+<p class="text-xs text-gray-500 mt-1">Designed for rural areas with limited or no internet connectivity.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Progress Bar -->
+<div class="absolute bottom-0 w-full h-2 bg-gray-100">
+<div class="h-full bg-green-600" style="width: 18.75%"></div> <!-- Slide 3/16 -->
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-4 right-6 text-gray-400 text-sm font-mono">
+        03 / 16
+    </div>
+</div>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 PlantCare AI - Disease Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 3px dashed #4CAF50;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f8fff9;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #45a049;
+            background: #e8f5e8;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .diagnosis {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .disease-name {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .healthy { color: #4CAF50; }
+        .blight { color: #FF9800; }
+        .virus { color: #f44336; }
+
+        .confidence {
+            font-size: 1.5em;
+            color: #666;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 1s ease;
+        }
+
+        .treatment {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .history {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .upload-section { padding: 20px; }
+            .upload-area { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 PlantCare AI</h1>
+            <p class="subtitle">Advanced Plant Disease Detection using Transfer Learning</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Click to upload plant leaf image or drag & drop</div>
+                <div style="color: #999; font-size: 0.9em;">JPG, PNG (Max 5MB)</div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*">
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="predictBtn" class="btn" onclick="predictDisease()" disabled>
+                    🔍 Detect Disease
+                </button>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="diagnosis">
+                <div id="diseaseName" class="disease-name"></div>
+                <div id="confidenceText" class="confidence"></div>
+                <div class="confidence-bar">
+                    <div id="confidenceFill" class="confidence-fill"></div>
+                </div>
+            </div>
+            <div class="treatment">
+                <h3>💊 Recommended Treatment</h3>
+                <div id="treatmentText"></div>
+            </div>
+        </div>
+
+        <div class="history">
+            <h2>📋 Recent Predictions</h2>
+            <div id="historyList">No predictions yet. Upload an image to get started!</div>
+        </div>
+    </div>
+
+    <script>
+        // Drag & drop functionality
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('fileInput');
+        const predictBtn = document.getElementById('predictBtn');
+        let selectedFile = null;
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadArea.classList.add('dragover');
+        }
+
+        function unhighlight(e) {
+            uploadArea.classList.remove('dragover');
+        }
+
+        uploadArea.addEventListener('drop', handleDrop, false);
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                selectedFile = e.target.files[0];
+                predictBtn.disabled = false;
+                uploadArea.innerHTML = `
+                    <div style="color: #4CAF50; font-size: 1.1em;">
+                        ✅ ${selectedFile.name} selected
+                    </div>
+                    <div style="color: #999; font-size: 0.9em;">${formatFileSize(selectedFile.size)}</div>
+                `;
+            }
+        });
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                selectedFile = files[0];
+                if (selectedFile.type.startsWith('image/') && selectedFile.size < 5 * 1024 * 1024) {
+                    predictBtn.disabled = false;
+                    uploadArea.innerHTML = `
+                        <div style="color: #4CAF50; font-size: 1.1em;">
+                            ✅ ${selectedFile.name} selected
+                        </div>
+                        <div style="color: #999; font-size: 0.9em;">${formatFileSize(selectedFile.size)}</div>
+                    `;
+                }
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Predict disease (connect to your FastAPI endpoint)
+        async function predictDisease() {
+            if (!selectedFile) return;
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Analyzing...';
+
+            try {
+                const response = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                // Display results
+                displayResults(result);
+                addToHistory(result);
+                
+            } catch (error) {
+                alert('Error connecting to API. Make sure FastAPI is running on port 8000.');
+                console.error('Error:', error);
+            } finally {
+                predictBtn.disabled = false;
+                predictBtn.textContent = '🔍 Detect Disease';
+            }
+        }
+
+        function displayResults(result) {
+            const diseaseMap = {
+                'healthy': { name: 'Healthy Plant ✅', class: 'healthy' },
+                'early_blight': { name: 'Early Blight ⚠️', class: 'blight' },
+                'late_blight': { name: 'Late Blight ⚠️', class: 'blight' },
+                'mosaic_virus': { name: 'Mosaic Virus 🚨', class: 'virus' }
+            };
+
+            const disease = diseaseMap[result.disease] || diseaseMap['healthy'];
+            
+            document.getElementById('diseaseName').textContent = disease.name;
+            document.getElementById('diseaseName').className = `disease-name ${disease.class}`;
+            document.getElementById('confidenceText').textContent = `Confidence: ${(result.confidence * 100).toFixed(1)}%`;
+            
+            const confidenceFill = document.getElementById('confidenceFill');
+            confidenceFill.style.width = `${result.confidence * 100}%`;
+
+            const treatments = {
+                'healthy': 'Your plant is healthy! Continue with regular care and monitoring.',
+                'early_blight': 'Apply fungicide (Mancozeb), remove infected leaves, improve air circulation.',
+                'late_blight': 'Use copper-based fungicide, avoid overhead watering, remove plant debris.',
+                'mosaic_virus': 'Remove infected plants, control aphids, disinfect tools between uses.'
+            };
+
+            document.getElementById('treatmentText').innerHTML = `<strong>${treatments[result.disease] || 'Consult local agricultural expert.'}</strong>`;
+
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function addToHistory(result) {
+            const historyList = document.getElementById('historyList');
+            const newEntry = document.createElement('div');
+            newEntry.innerHTML = `
+                <div style="padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span>${result.disease.replace('_', ' ').toUpperCase()}</span>
+                    <span>${(result.confidence * 100).toFixed(1)}%</span>
+                </div>
+            `;
+            historyList.insertBefore(newEntry, historyList.firstChild);
+        }
+    </script>
+</body>
+</html>
